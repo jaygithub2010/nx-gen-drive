@@ -17,12 +17,12 @@ export class CurrentPathComponent {
 
   ngOnInit() {
     // Initialize the current path with the root folder as it is the starting point for any drive
-    this._driveDataService.getDriveItemNameById('root').subscribe((driveItemLink: DriveItemLink | null) => {
-      if (driveItemLink) {
-        this.currentPath.push(driveItemLink);
-      }
-    });
-
+    // this._driveDataService.getDriveItemNameById('root').subscribe((driveItemLink: DriveItemLink | null) => {
+    //   if (driveItemLink) {
+    //     this.currentPath.push(driveItemLink);
+    //   }
+    // });
+    this.currentPath.push({ id: 'root', name: 'My Drive' });
     //logic to modify current path incase of left panel navigation
     this._commonService.getLeftPanelItemNavigation().subscribe((driveItemLink: DriveItemLink) => {
       if (this.currentPath.findIndex((item: DriveItemLink) => item.id === driveItemLink.id) === -1) {
